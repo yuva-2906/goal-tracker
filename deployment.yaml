@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goal-tracker-v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: goal-tracker-v1
+  template:
+    metadata:
+      labels:
+        app: goal-tracker-v1
+    spec:
+      containers:
+      - name: goal-tracker
+        image: <your-dockerhub-username>/goal-tracker:v1
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: goal-tracker-v1-service
+spec:
+  type: NodePort
+  selector:
+    app: goal-tracker-v1
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30001
+
+# ================= V2 =================
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goal-tracker-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: goal-tracker-v2
+  template:
+    metadata:
+      labels:
+        app: goal-tracker-v2
+    spec:
+      containers:
+      - name: goal-tracker
+        image: <your-dockerhub-username>/goal-tracker:v2
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: goal-tracker-v2-service
+spec:
+  type: NodePort
+  selector:
+    app: goal-tracker-v2
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30002
+
+# ================= V3 =================
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goal-tracker-v3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: goal-tracker-v3
+  template:
+    metadata:
+      labels:
+        app: goal-tracker-v3
+    spec:
+      containers:
+      - name: goal-tracker
+        image: <your-dockerhub-username>/goal-tracker:v3
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: goal-tracker-v3-service
+spec:
+  type: NodePort
+  selector:
+    app: goal-tracker-v3
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30003
